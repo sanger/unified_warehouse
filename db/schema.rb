@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_30_124511) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_105806) do
   create_table "aliquot", charset: "utf8mb3", collation: "utf8mb3_unicode_ci", force: :cascade do |t|
     t.string "aliquot_type", null: false, comment: "The type of the aliquot"
     t.string "aliquot_uuid", null: false, comment: "The UUID of the aliquot in the LIMS system"
@@ -73,6 +73,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_124511) do
     t.integer "id_study_tmp", null: false, comment: "Study id, see \"study.id_study_tmp\"", unsigned: true
     t.integer "lane", limit: 2, null: false, comment: "Flowcell lane number, 1 or 2", unsigned: true
     t.datetime "last_updated", precision: nil, null: false, comment: "Timestamp of last update"
+    t.float "loading_concentration", comment: "Final instrument loading concentration (pM)"
     t.string "pipeline_id_lims", limit: 60, comment: "LIMs-specific pipeline identifier that unambiguously defines library type"
     t.string "primer_panel", comment: "Primer Panel name"
     t.string "quant_method_used", limit: 50, comment: "Quantification method used for the run"
